@@ -23,16 +23,5 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
-          python - <<'PY'
-          import os, smtplib
-          u, p = os.environ["SMTP_USER"].strip(), os.environ["SMTP_PASS"].strip()
-          print("CHK user_has_at", "@" in u, "user_is_gmail", u.lower().endswith("@gmail.com"))
-          print("CHK pass_is_16_letters", len(p.replace(" ", "")) == 16 and p.replace(" ", "").isalpha(), "pass_has_newline", "\n" in p, "pass_equals_user", p == u)
-          try:
-              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
-                  s.ehlo(); print("CHK connected True")
-                  s.user, s.password = u, p
-                  s.auth("PLAIN", s.auth_plain); print("CHK login True")
-          except Exception as e:
-              print("CHK login False", type(e).__name__, getattr(e, "smtp_code", ""))
-          PY
+          python -c "import oracle_sniper as o; o.send_email('OCI sniper mail test', 'Mail works. You will get a message like this when a VM is created.')" | tee mail.log
+          grep -q "Email sent." mail.log
