@@ -44,6 +44,9 @@ jobs:
           OCI_FINGERPRINT: ${{ secrets.SG_OCI_FINGERPRINT }}
           OCI_PRIVATE_KEY: ${{ secrets.SG_OCI_PRIVATE_KEY }}
           SSH_PUBLIC_KEY: ${{ secrets.SG_SSH_PUBLIC_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           # --- optional tuning (not secret, visible in logs) ---
           OCI_REGION: ap-singapore-1
           SHAPE_CONFIGS: "1:6,2:12"
