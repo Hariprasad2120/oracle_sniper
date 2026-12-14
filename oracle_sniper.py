@@ -288,6 +288,8 @@ def run():
     sizes = ", ".join(f"{o:g} OCPU/{m:g} GB" for o, m in SHAPE_CONFIGS) if IS_FLEX else "fixed size"
     log(f"Region {OCI_CONFIG['region']} | {SHAPE} | trying: {sizes}")
 
+    # A chained run starts seconds after the last one's final launch call.
+    time.sleep(RETRY_INTERVAL)
     deadline = time.time() + RUN_MINUTES * 60
     attempt = 0
     while True:
